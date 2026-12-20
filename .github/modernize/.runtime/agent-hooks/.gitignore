@@ -1,0 +1,12 @@
+@"
+# MovieLens datasets
+ml-32m/
+ml-32m.zip
+
+# Python
+__pycache__/
+*.pyc
+
+# Jupyter
+.ipynb_checkpoints/
+"@ | Set-Content -Encoding utf8 .gitignore

@@ -7838,7 +7838,6 @@ a.anchor-link {
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h2 id="Item-item-collaborative-filtering">Item-item collaborative filtering<a class="anchor-link" href="#Item-item-collaborative-filtering">¶</a></h2><p><em>Mini-project, step 3. Lab 3 code reused on MovieLens 32M.</em></p>
-<p>Same split as the baseline and the user-user model: the setup cell below is identical to the Step 2 one (same sampling, same seed 42, same per-user 80/20 split, then a validation split taken from the training part). The popularity baseline and the user-user model are re-run here so the three models are compared on exactly the same test set.</p>
 </div>
 </div>
 </div>
@@ -7935,7 +7934,7 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Part-1-%E2%80%93-User-user-model-(from-Step-2)">Part 1 – User-user model (from Step 2)<a class="anchor-link" href="#Part-1-%E2%80%93-User-user-model-(from-Step-2)">¶</a></h2><p>Same functions as Step 2 (user-centered cosine between users, prediction from the k most similar users who rated the item, top-N from the neighbors' likes).</p>
+<h2 id="Part-1-%E2%80%93-User-user-model-(from-Step-2)">Part 1 – User-user model (from Step 2)<a class="anchor-link" href="#Part-1-%E2%80%93-User-user-model-(from-Step-2)">¶</a></h2>
 </div>
 </div>
 </div>
@@ -8131,7 +8130,7 @@ Chosen k: {'uu_rmse': 40, 'uu_topn': 40, 'ii_rmse': 20, 'ii_topn': 40}
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Part-4-%E2%80%93-Cost:-time-to-build-the-similarity-tables">Part 4 – Cost: time to build the similarity tables<a class="anchor-link" href="#Part-4-%E2%80%93-Cost:-time-to-build-the-similarity-tables">¶</a></h2><p>Built on the full training set (the one used for the final model), with the same function, so the times are comparable.</p>
+<h2 id="Part-4-%E2%80%93-Cost:-time-to-build-the-similarity-tables">Part 4 – Cost: time to build the similarity tables<a class="anchor-link" href="#Part-4-%E2%80%93-Cost:-time-to-build-the-similarity-tables">¶</a></h2><p>Built on the full training set (the one used for the final model), with the same function</p>
 </div>
 </div>
 </div>
@@ -8227,7 +8226,7 @@ Chosen k: {'uu_rmse': 40, 'uu_topn': 40, 'ii_rmse': 20, 'ii_topn': 40}
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Part-5-%E2%80%93-Final-evaluation-on-the-test-set">Part 5 – Final evaluation on the test set<a class="anchor-link" href="#Part-5-%E2%80%93-Final-evaluation-on-the-test-set">¶</a></h2><p>Models use the similarity tables built above (train + validation). One evaluation on the test set, with the k chosen on validation. The popularity baseline is evaluated on the same split; since it has no rating model, its RMSE column uses the item mean rating.</p>
+<h2 id="Part-5-%E2%80%93-Final-evaluation-on-the-test-set">Part 5 – Final evaluation on the test set<a class="anchor-link" href="#Part-5-%E2%80%93-Final-evaluation-on-the-test-set">¶</a></h2>
 </div>
 </div>
 </div>
@@ -8368,22 +8367,6 @@ Better coverage  : Item-item (k=20 / 40)
 Similarity build : user-user 0.32s (3000x3000) vs item-item 0.57s (5000x5000)
 </pre>
 </div>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=6e053bc2">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Conclusion">Conclusion<a class="anchor-link" href="#Conclusion">¶</a></h3><p><em>(3 to 5 sentences, to write after running the notebook with the numbers above)</em></p>
-<ol>
-<li>Which method is best (RMSE, precision@10, recall@10, coverage) and why?</li>
-<li>What does the cost comparison show? Remember the shape of the table: user-user is users x users and item-item is items x items, so the cheaper one depends on which of the two is larger (here the sample has fewer users than items; on the full MovieLens 32M there are far more users than movies).</li>
-<li>Which limit did you notice (sparsity, running time, new users)?</li>
-</ol>
 </div>
 </div>
 </div>
